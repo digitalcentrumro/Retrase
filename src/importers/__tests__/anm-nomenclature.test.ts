@@ -9,6 +9,7 @@ const base = {
   "Forma farmaceutica": "COMPR.",
   Concentratie: "10mg",
   "Cod ATC": "A01AA01",
+  "Nr / data ambalaj APP": "100/2026/01",
   Ambalaj: "Cutie cu 10 comprimate",
   "Data actualizare": "21.07.26",
   "Firma / tara detinatoare APP": "COMPANIE - ROMANIA",
@@ -40,5 +41,26 @@ describe("ANMDMR nomenclature", () => {
 
   it("rejects duplicate canonical keys before publishing", async () => {
     await expect(parseNomenclatureWorkbook(await workbook([base, base]), true)).rejects.toThrow("Cheie duplicată");
+  });
+
+  it("keeps distinct APP packages that share the same CIM and ATC", async () => {
+    const secondPackage = {
+      ...base,
+      "Nr / data ambalaj APP": "100/2026/02",
+      "Forma farmaceutica": "SOL. INJ. IN STILOU PREUMPLUT",
+      Ambalaj: "Cutie cu un stilou injector preumplut",
+    };
+    const rows = await parseNomenclatureWorkbook(await workbook([base, secondPackage]), true);
+
+    expect(rows.map((row) => row.sourceKey)).toEqual([
+      "W00001001|A01AA01",
+      "W00001001|A01AA01|APP:100/2026/02",
+    ]);
+
+    const reversedRows = await parseNomenclatureWorkbook(await workbook([secondPackage, base]), true);
+    expect(reversedRows.map((row) => row.sourceKey)).toEqual([
+      "W00001001|A01AA01|APP:100/2026/02",
+      "W00001001|A01AA01",
+    ]);
   });
 });

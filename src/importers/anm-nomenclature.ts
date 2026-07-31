@@ -20,6 +20,7 @@ const REQUIRED_HEADERS = [
   "Forma farmaceutica",
   "Concentratie",
   "Cod ATC",
+  "Nr / data ambalaj APP",
   "Ambalaj",
   "Data actualizare",
 ] as const;
@@ -128,17 +129,41 @@ export async function parseNomenclatureWorkbook(buffer: Buffer, force = false): 
     throw new Error(`Număr neverosimil de rânduri în nomenclator: ${records.length}`);
   }
 
-  const seen = new Set<string>();
+  const packageAuthorizationsByBaseKey = new Map<string, Set<string>>();
+  for (const record of records) {
+    const cimCode = value(record, "Cod CIM");
+    if (!cimCode) continue;
+    const baseSourceKey = `${cimCode}|${value(record, "Cod ATC") || "NO_ATC"}`;
+    const packageAuthorization = value(record, "Nr / data ambalaj APP");
+    const packageAuthorizations = packageAuthorizationsByBaseKey.get(baseSourceKey) || new Set<string>();
+    if (packageAuthorizations.has(packageAuthorization)) {
+      throw new Error(`Cheie duplicată în nomenclator: ${baseSourceKey}|APP:${packageAuthorization}`);
+    }
+    packageAuthorizations.add(packageAuthorization);
+    packageAuthorizationsByBaseKey.set(baseSourceKey, packageAuthorizations);
+  }
+
+  const primaryPackageAuthorizationByBaseKey = new Map(
+    [...packageAuthorizationsByBaseKey].map(([baseSourceKey, packageAuthorizations]) => [
+      baseSourceKey,
+      [...packageAuthorizations].sort((left, right) => left.localeCompare(right, "ro"))[0],
+    ])
+  );
+  const seenSourceKeys = new Set<string>();
   const rows = records.map((record, index) => {
     const cimCode = value(record, "Cod CIM");
     const atcCode = value(record, "Cod ATC");
+    const packageAuthorization = value(record, "Nr / data ambalaj APP");
     const commercialName = value(record, "Denumire comerciala");
     if (!cimCode) throw new Error(`Cod CIM lipsă la rândul ${index + 2}`);
     if (!commercialName) throw new Error(`Denumire comercială lipsă la rândul ${index + 2}`);
 
-    const sourceKey = `${cimCode}|${atcCode || "NO_ATC"}`;
-    if (seen.has(sourceKey)) throw new Error(`Cheie duplicată în nomenclator: ${sourceKey}`);
-    seen.add(sourceKey);
+    const baseSourceKey = `${cimCode}|${atcCode || "NO_ATC"}`;
+    const sourceKey = primaryPackageAuthorizationByBaseKey.get(baseSourceKey) === packageAuthorization
+      ? baseSourceKey
+      : `${baseSourceKey}|APP:${packageAuthorization}`;
+    if (seenSourceKeys.has(sourceKey)) throw new Error(`Cheie duplicată în nomenclator: ${sourceKey}`);
+    seenSourceKeys.add(sourceKey);
 
     const dci = value(record, "DCI");
     const canonical = {
