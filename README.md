@@ -142,7 +142,7 @@ Contribuțiile sunt binevenite prin pull request. Înainte de trimitere:
 4. rulează testele, lint-ul și build-ul de producție;
 5. descrie clar comportamentul modificat și modul de verificare.
 
-Problemele de securitate trebuie raportate în mod privat la [dumitruninelgabriel@gmail.com](mailto:dumitruninelgabriel@gmail.com), nu într-un issue public.
+Problemele de securitate trebuie raportate în mod privat la [contact@digitalcentrum.ro](mailto:contact@digitalcentrum.ro), nu într-un issue public.
 
 ## Licență
 
@@ -153,4 +153,4 @@ Codul este distribuit sub [GNU Affero General Public License v3.0](LICENSE). Ori
 Dezvoltat de **Digital Centrum S.R.L** · [www.digitalcentrum.ro](https://www.digitalcentrum.ro).
 
 - Website: [Retrase.ro](https://retrase.ro)
-- Contact: [dumitruninelgabriel@gmail.com](mailto:dumitruninelgabriel@gmail.com)
+- Contact: [contact@digitalcentrum.ro](mailto:contact@digitalcentrum.ro)
