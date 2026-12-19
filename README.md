@@ -150,7 +150,7 @@ Codul este distribuit sub [GNU Affero General Public License v3.0](LICENSE). Ori
 
 ## Autor
 
-Proiect construit și întreținut de **Gabriel Dumitru**.
+Dezvoltat de **Digital Centrum S.R.L** · [www.digitalcentrum.ro](https://www.digitalcentrum.ro).
 
 - Website: [Retrase.ro](https://retrase.ro)
 - Contact: [dumitruninelgabriel@gmail.com](mailto:dumitruninelgabriel@gmail.com)
