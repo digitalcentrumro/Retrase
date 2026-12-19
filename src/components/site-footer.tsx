@@ -24,8 +24,12 @@ export function SiteFooter() {
           </Link>
         </p>
         <p>
-          2026 © Retrase.ro — Acces public și gratuit la date oficiale - Proiect construit de catre Gabriel Dumitru /{" "}
-          <a href="mailto:dumitruninelgabriel@gmail.com" className="hover:underline">
+          2026 © Retrase.ro — Acces public și gratuit la date oficiale - Dezvoltat de{" "}
+          <a href="https://www.digitalcentrum.ro" className="hover:underline">
+            Digital Centrum S.R.L
+          </a>{" "}
+          /{" "}
+          <a href="mailto:contact@digitalcentrum.ro" className="hover:underline">
             Contact
           </a>
         </p>
